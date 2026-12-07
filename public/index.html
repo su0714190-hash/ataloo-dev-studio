@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d0b">
+<title>ATALOO DEV STUDIO</title>
+<style>
+:root{--bg:#080d0b;--panel:#101914;--green:#16e58a;--text:#f1fff7;--muted:#91a49a;--border:rgba(22,229,138,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#080d0bf2;backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:21px;font-weight:900}.logo span{color:var(--green)}
+.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:5px}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:13px;color:#bdc9c1}
+.nav-links a:hover{color:var(--green)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.lang,.menu{background:transparent;color:var(--green);border:1px solid var(--border);padding:10px;border-radius:8px}
+.menu{display:none;font-size:20px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 22px;border-radius:9px;font-weight:bold;font-size:13px;border:0}
+.primary{background:var(--green);color:#041109}
+.outline{border:1px solid var(--border);color:white;background:#ffffff08}
+.hero{padding:105px 0;background:radial-gradient(ellipse at 75% 35%,#16e58a20,transparent 40%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+.tag{display:inline-block;color:var(--green);border:1px solid var(--border);background:#16e58a10;padding:9px 15px;border-radius:30px;font-size:11px;margin-bottom:23px}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.08;letter-spacing:-2px}
+h1 span,.green{color:var(--green)}
+.hero p,.muted{color:var(--muted);line-height:1.9;font-size:14px}
+.hero p{margin:23px 0 28px;max-width:550px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.code-window{background:#0d1510;border:1px solid #16e58a55;border-radius:15px;overflow:hidden;box-shadow:0 20px 70px #0008;transform:rotate(2deg)}
+.window-top{padding:15px;border-bottom:1px solid var(--border);color:var(--muted);font-size:11px}
+.code{padding:28px;font:14px/2 monospace;color:#b4c8bc}
+section{padding:85px 0}
+.dark{background:#0b110d}
+.heading{text-align:center;margin-bottom:45px}
+.heading span{color:var(--green);font-size:11px;letter-spacing:3px}
+.heading h2{font-size:clamp(27px,4vw,42px);margin:13px 0}
+.heading p{color:var(--muted);font-size:13px;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.card,.project,.price-card,.panel{background:linear-gradient(145deg,#121c16,#0c130f);border:1px solid var(--border);border-radius:15px;padding:27px;transition:.25s}
+.card:hover,.project:hover{transform:translateY(-5px);border-color:var(--green)}
+.card-icon{font-size:25px;color:var(--green);margin-bottom:20px}
+.card h3,.project h3{font-size:17px;margin-bottom:12px}
+.card p,.project p{color:var(--muted);font-size:12px;line-height:1.9}
+.card a{display:inline-block;color:var(--green);font-size:12px;margin-top:18px}
+.about-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-box{min-height:280px;display:grid;place-items:center;text-align:center;border:1px solid var(--border);border-radius:17px;background:radial-gradient(circle,#16e58a20,transparent 65%),#0e1711}
+.about-box h2{font-size:35px}.about-box span{color:var(--green)}
+.about-text h2{font-size:34px;margin:12px 0}
+.about-text p{color:var(--muted);font-size:14px;line-height:2;margin-bottom:22px}
+.project-number{color:var(--green);font-size:11px}
+.project h3{margin-top:23px}
+.price-card{text-align:center}
+.price-card h3{font-size:17px}
+.price{color:var(--green);font-size:22px;font-weight:bold;margin:20px 0}
+.price-card p{color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:22px}
+.featured{border-color:var(--green)}
+.contact-info h2{font-size:30px;margin-bottom:15px}
+.contact-info p{color:var(--muted);font-size:14px;line-height:2}
+.form input,.form textarea,.form select{width:100%;padding:14px;margin:7px 0;background:#080d0b;border:1px solid var(--border);border-radius:8px;color:white;font-size:14px}
+.form textarea{min-height:110px}
+.form button{width:100%;margin-top:10px}
+.message{color:var(--green);font-size:13px;margin-top:12px}
+.auth-area{max-width:600px;margin:auto}
+.panel{background:#101914;padding:28px}
+.panel h2{margin-bottom:17px}
+.panel input{width:100%;padding:14px;margin:7px 0;background:#080d0b;border:1px solid var(--border);border-radius:8px;color:white;font-size:15px}
+.panel button{margin-top:10px}
+.full{width:100%}
+.switch{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+.switch a{color:var(--green);cursor:pointer}
+.hidden{display:none!important}
+#authMessage{color:#ff9b9b;margin-top:12px;font-size:13px}
+.taskform{display:flex;gap:9px;margin:20px 0}
+.taskform input{flex:1;min-width:0}
+.task{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#080d0b;padding:13px;border-radius:8px;margin:9px 0;overflow-wrap:anywhere}
+.delete{background:#762929;color:white;border:0;padding:9px 12px;border-radius:7px}
+footer{padding:30px 0;border-top:1px solid var(--border)}
+.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer p{color:var(--muted);font-size:11px}
+.rtl{direction:rtl}
+@media(max-width:850px){
+.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#0b110d;padding:25px;flex-direction:column;border-bottom:1px solid var(--border)}
+.nav-links.active{display:flex}.menu{display:block}
+.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+.hero{padding:75px 0}.hero-grid{gap:35px}
+.cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+.container{width:92%}
+.cards{grid-template-columns:1fr}
+section{padding:65px 0}
+.hero h1{font-size:43px}
+.actions .btn{width:100%}
+.taskform{flex-direction:column}
+.panel{padding:20px}
+.logo{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container nav">
+<a href="#home" class="logo">ATALOO <span>DEV STUDIO</span><small>DIGITAL INNOVATION</small></a>
+<nav class="nav-links" id="navLinks">
+<a href="#home" data-en="Home" data-ps="کور">Home</a>
+<a href="#services" data-en="Services" data-ps="خدمتونه">Services</a>
+<a href="#about" data-en="About" data-ps="زموږ په اړه">About</a>
+<a href="#projects" data-en="Projects" data-ps="پروژې">Projects</a>
+<a href="#pricing" data-en="Pricing" data-ps="بیې">Pricing</a>
+<a href="#contact" data-en="Contact" data-ps="اړیکه">Contact</a>
+<a href="#account" data-en="Account" data-ps="حساب">Account</a>
+</nav>
+<div class="nav-actions">
+<button class="lang" onclick="toggleLanguage()" id="langBtn">پښتو</button>
+<button class="menu" onclick="toggleMenu()">☰</button>
+</div>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<span class="tag" data-en="WELCOME TO OUR DIGITAL WORLD" data-ps="زموږ ډیجیټل نړۍ ته ښه راغلاست">WELCOME TO OUR DIGITAL WORLD</span>
+<h1>BUILD YOUR<br><span>DIGITAL</span><br>FUTURE.</h1>
+<p data-en="We build modern websites, powerful applications and exciting games. Turn your ideas into professional digital products with ATALOO DEV STUDIO." data-ps="موږ عصري ویب‌سایټونه، پیاوړي اپلیکیشنونه او ګیمونه جوړوو. خپلې نظریې په مسلکي ډیجیټل محصولاتو بدلې کړئ.">We build modern websites, powerful applications and exciting games. Turn your ideas into professional digital products with ATALOO DEV STUDIO.</p>
+<div class="actions">
+<a href="#services" class="btn primary" data-en="Explore Services →" data-ps="خدمتونه وګورئ →">Explore Services →</a>
+<a href="#contact" class="btn outline" data-en="Start a Project" data-ps="پروژه پیل کړئ">Start a Project</a>
+</div>
+</div>
+<div class="code-window">
+<div class="window-top">● &nbsp; ● &nbsp; ● <span style="float:right">ataloo_project.js</span></div>
+<div class="code">
+<span class="green">const</span> studio = {<br>
+&nbsp; name: <span class="green">"ATALOO DEV"</span>,<br>
+&nbsp; services: [<br>
+&nbsp;&nbsp; "Web Development",<br>
+&nbsp;&nbsp; "Game Development",<br>
+&nbsp;&nbsp; "App Development"<br>
+&nbsp; ],<br>
+&nbsp; future: <span class="green">"Unlimited"</span><br>
+};<br><br>
+<span class="green">export default</span> studio;
+</div>
+</div>
+</div>
+</section>
+
+<section class="dark" id="services">
+<div class="container">
+<div class="heading"><span>WHAT WE DO</span><h2 data-en="Our Professional Services" data-ps="زموږ مسلکي خدمتونه">Our Professional Services</h2><p data-en="Everything you need for your digital future." data-ps="ستاسو د ډیجیټل راتلونکي لپاره اړین خدمتونه.">Everything you need for your digital future.</p></div>
+<div class="cards">
+<div class="card"><div class="card-icon">⌘</div><h3>Web Development</h3><p>Modern, responsive and professional websites for businesses and individuals.</p><a href="#contact">Explore Service →</a></div>
+<div class="card"><div class="card-icon">▣</div><h3>App Development</h3><p>Useful and powerful mobile applications with modern interfaces.</p><a href="#contact">Explore Service →</a></div>
+<div class="card"><div class="card-icon">◆</div><h3>Game Development</h3><p>Creative games for mobile and computer platforms.</p><a href="#contact">Explore Service →</a></div>
+<div class="card"><div class="card-icon">⚙</div><h3>Backend Development</h3><p>Powerful servers, databases, APIs and system architecture.</p><a href="#contact">Explore Service →</a></div>
+<div class="card"><div class="card-icon">✦</div><h3>UI / UX Design</h3><p>Beautiful, clean and user-friendly digital experiences.</p><a href="#contact">Explore Service →</a></div>
+<div class="card"><div class="card-icon">⌘</div><h3>Software Solutions</h3><p>Custom software and digital solutions for business needs.</p><a href="#contact">Explore Service →</a></div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container about-grid">
+<div class="about-box"><div><h2>ATALOO<br><span class="green">DEV STUDIO</span></h2><p class="muted">CREATE • DEVELOP • INNOVATE</p></div></div>
+<div class="about-text"><span class="tag">WHO WE ARE</span><h2>Technology Meets Creativity</h2><p>ATALOO DEV STUDIO focuses on creating websites, applications, games and custom software. Our goal is to turn ideas into useful digital products.</p><a href="#contact" class="btn primary">Work With Us</a></div>
+</div>
+</section>
+
+<section class="dark" id="projects">
+<div class="container">
+<div class="heading"><span>OUR WORK</span><h2>Featured Projects</h2><p>Explore the digital products we create.</p></div>
+<div class="cards">
+<div class="project"><span class="project-number">PROJECT 01</span><h3>Business Websites</h3><p>Professional websites for modern companies and businesses.</p></div>
+<div class="project"><span class="project-number">PROJECT 02</span><h3>Mobile Applications</h3><p>Useful applications designed for mobile devices.</p></div>
+<div class="project"><span class="project-number">PROJECT 03</span><h3>Digital Games</h3><p>Creative and interactive games for different platforms.</p></div>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="container">
+<div class="heading"><span>OUR PRICING</span><h2>Digital Solutions</h2><p>Final prices depend on project requirements.</p></div>
+<div class="cards">
+<div class="price-card"><h3>Basic Website</h3><div class="price">Custom Price</div><p>For personal websites and small businesses.</p><a href="#contact" class="btn outline">Get a Quote</a></div>
+<div class="price-card featured"><h3>Professional Website</h3><div class="price">Custom Price</div><p>For businesses that need advanced features.</p><a href="#contact" class="btn primary">Get a Quote</a></div>
+<div class="price-card"><h3>App & Game</h3><div class="price">Custom Price</div><p>Custom mobile applications and games.</p><a href="#contact" class="btn outline">Get a Quote</a></div>
+</div>
+</div>
+</section>
+
+<section class="dark" id="contact">
+<div class="container">
+<div class="heading"><span>GET IN TOUCH</span><h2>Let's Build Something Great</h2><p>Tell us about your project.</p></div>
+<div class="contact-grid">
+<div class="contact-info"><h2>Have an idea?</h2><p>Whether you need a website, application or game, ATALOO DEV STUDIO is ready to hear about your project.</p></div>
+<form class="form panel" id="contactForm">
+<input placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<select required><option value="">Select a Service</option><option>Website Development</option><option>Game Development</option><option>App Development</option><option>Custom Software</option></select>
+<textarea placeholder="Describe Your Project..." required></textarea>
+<button class="btn primary">Submit Request</button>
+<div class="message" id="contactMessage"></div>
+</form>
+</div>
+</div>
+</section>
+
+<section id="account">
+<div class="container">
+<div class="heading"><span>MEMBER AREA</span><h2>Account & Dashboard</h2><p>Create your account or sign in to manage your tasks.</p></div>
+<div class="auth-area">
+<div class="panel" id="authPanel">
+<h2 id="formTitle">Create Account</h2>
+<form id="accountForm">
+<input id="name" placeholder="Your Name" required>
+<input id="email" type="email" placeholder="Email Address" required>
+<input id="password" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required>
+<button class="btn primary full" id="submitBtn">Create Account</button>
+</form>
+<div class="switch"><span id="switchText">Already have an account?</span> <a id="switchBtn">Login</a></div>
+<div id="authMessage"></div>
+</div>
+<div class="panel hidden" id="dashboard">
+<h2 id="welcome">Welcome</h2>
+<p class="muted">Manage your tasks here.</p>
+<form class="taskform" id="taskForm">
+<input id="taskInput" placeholder="Write a new task..." required>
+<button class="btn primary">Add</button>
+</form>
+<div id="tasks"></div>
+<button class="btn outline full" id="logout">Logout</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="container footer"><a href="#home" class="logo">ATALOO <span>DEV STUDIO</span><small>DIGITAL INNOVATION</small></a><p>© 2026 ATALOO DEV STUDIO. All rights reserved.</p></div></footer>
+
+<script>
+let token=localStorage.getItem('ataloo_token');
+let isLogin=false;
+const $=id=>document.getElementById(id);
+
+function toggleMenu(){$('navLinks').classList.toggle('active')}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>$('navLinks').classList.remove('active')));
+
+let language='en';
+function toggleLanguage(){
+ language=language==='en'?'ps':'en';
+ document.documentElement.lang=language;
+ document.body.classList.toggle('rtl',language==='ps');
+ $('langBtn').textContent=language==='en'?'پښتو':'English';
+ document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[language]);
+}
+
+function authMode(login){
+ isLogin=login;
+ $('formTitle').textContent=login?'Login':'Create Account';
+ $('submitBtn').textContent=login?'Login':'Create Account';
+ $('name').classList.toggle('hidden',login);
+ $('name').required=!login;
+ $('switchText').textContent=login?"Don't have an account?":'Already have an account?';
+ $('switchBtn').textContent=login?'Create Account':'Login';
+ $('authMessage').textContent='';
+}
+$('switchBtn').onclick=()=>authMode(!isLogin);
+
+$('accountForm').onsubmit=async e=>{
+ e.preventDefault();
+ $('authMessage').textContent='Please wait...';
+ try{
+  const r=await fetch('/api/'+(isLogin?'login':'register'),{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({name:$('name').value,email:$('email').value,password:$('password').value})
+  });
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error);
+  token=d.token;localStorage.setItem('ataloo_token',token);
+  await openDashboard(isLogin?'Member':$('name').value);
+ }catch(err){$('authMessage').textContent=err.message||'An error occurred'}
+};
+
+async function api(url,options={}){
+ const r=await fetch(url,{...options,headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,...options.headers}});
+ const d=await r.json();
+ if(!r.ok)throw Error(d.error||'Request failed');
+ return d;
+}
+async function openDashboard(name){
+ $('authPanel').classList.add('hidden');
+ $('dashboard').classList.remove('hidden');
+ $('welcome').textContent='Welcome, '+name;
+ await loadTasks();
+}
+async function loadTasks(){
+ try{
+  const tasks=await api('/api/tasks');
+  $('tasks').innerHTML='';
+  if(!tasks.length){$('tasks').textContent='No tasks yet.';return}
+  tasks.forEach(t=>{
+   const row=document.createElement('div');row.className='task';
+   const title=document.createElement('span');title.textContent=t.title;
+   const b=document.createElement('button');b.className='delete';b.textContent='Delete';
+   b.onclick=async()=>{await api('/api/tasks/'+t.id,{method:'DELETE'});loadTasks()};
+   row.append(title,b);$('tasks').append(row);
+  });
+ }catch(e){logout()}
+}
+$('taskForm').onsubmit=async e=>{
+ e.preventDefault();
+ const title=$('taskInput').value.trim();
+ if(!title)return;
+ try{await api('/api/tasks',{method:'POST',body:JSON.stringify({title})});$('taskInput').value='';loadTasks()}
+ catch(e){alert(e.message)}
+};
+function logout(){
+ localStorage.removeItem('ataloo_token');token=null;
+ $('dashboard').classList.add('hidden');
+ $('authPanel').classList.remove('hidden');
+}
+$('logout').onclick=logout;
+
+if(token){api('/api/tasks').then(()=>openDashboard('Member')).catch(logout)}
+
+$('contactForm').onsubmit=e=>{
+ e.preventDefault();
+ $('contactMessage').textContent='Thank you. The contact form is a demo and is not connected to email yet.';
+ e.target.reset();
+};
+</script>
+</body>
+</html>
